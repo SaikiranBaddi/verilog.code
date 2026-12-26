@@ -19,8 +19,8 @@ export const siteConfig: SiteConfig = {
   tagline: "Master VLSI. Write Bug-Free RTL. Crack Silicon Interviews.",
   description:
     "100% free, high-retention self-learning platform for VLSI, Verilog HDL, SystemVerilog, RTL Design, Digital Verification (SVA/UVM), Static Timing Analysis, and FPGA Engineering.",
-  logo: "/images/logo.png",
-  logoFallback: "/images/logo.jpg",
+  logo: "/images/logo.jpg",
+  logoFallback: "/images/logo.png",
   instagram: "https://instagram.com/verilog.code",
   instagramHandle: "@verilog.code",
   youtube: "https://youtube.com/@verilog_code",

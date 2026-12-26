@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Bug, Cpu, Instagram, ShieldCheck, Youtube } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
-import ChipLogo from '../components/common/ChipLogo';
 import { siteConfig } from '../config/site';
 
 export const AboutPage: React.FC = () => {
@@ -15,8 +14,15 @@ export const AboutPage: React.FC = () => {
 
       <section className="py-14 bg-surface border-b border-edge">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <div className="flex justify-center">
-            <ChipLogo size="lg" />
+          <div className="flex flex-col items-center gap-3">
+            <img
+              src={siteConfig.logo}
+              alt={`${siteConfig.name} emblem — Write RTL. Build Future.`}
+              className="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-2 border-accent-edge bg-black shadow-lg"
+            />
+            <span className="font-mono font-bold text-2xl tracking-tight text-ink">
+              verilog<span className="text-accent">.code</span>
+            </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
             Built to Turn Syllabus Theory Into Production Silicon Intuition

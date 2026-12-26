@@ -18,6 +18,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ title, description }) => {
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={desc} />
       <meta property="og:type" content="website" />
+      <meta property="og:image" content={`https://verilogcode.saikiranrbaddi.workers.dev${siteConfig.logo}`} />
     </Helmet>
   );
 };
