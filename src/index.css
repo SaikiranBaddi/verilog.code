@@ -2,24 +2,349 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Semantic Theme Tokens — verilog.code
+   Default: "Silicon Lab" (Dark) | Alternate: "Engineering Notebook" (Light)
+   ========================================================================== */
+:root,
+html.dark,
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0A0A0D;
+  --bg-surface: #13141A;
+  --bg-elevated: #1A1C24;
+  --bg-code: #08090C;
+  --bg-code-header: #101218;
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #B4B6C2;
+  --text-muted: #7C8091;
+
+  --border-subtle: #232632;
+  --border-strong: #323748;
+
+  --accent: #A3FF12;
+  --accent-hover: #B8FF47;
+  --accent-ink: #0A0A0D;
+  --accent-soft: rgba(163, 255, 18, 0.11);
+  --accent-edge: rgba(163, 255, 18, 0.32);
+
+  --signal-cyan: #38BDF8;
+  --signal-cyan-soft: rgba(56, 189, 248, 0.12);
+  --signal-cyan-edge: rgba(56, 189, 248, 0.35);
+
+  --status-pass: #84CC16;
+  --status-pass-soft: rgba(132, 204, 22, 0.14);
+  --status-fail: #F87171;
+  --status-fail-soft: rgba(248, 113, 113, 0.13);
+  --status-warn: #FBBF24;
+  --status-warn-soft: rgba(251, 191, 36, 0.13);
+
+  --inline-code-bg: #1B1E28;
+  --inline-code-text: #A3FF12;
+  --inline-code-border: #2B3040;
+
+  --dot-grid-image: none;
+  --code-text: #E4E6EE;
+  --code-line-num: #52586A;
+}
+
+html:not(.dark),
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #FAF9F5;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1EFE7;
+  --bg-code: #141720;
+  --bg-code-header: #1C202C;
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --border-subtle: #E2DFD5;
+  --border-strong: #C7C2B4;
+
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(21, 128, 61, 0.10);
+  --accent-edge: rgba(21, 128, 61, 0.32);
+
+  --signal-cyan: #0369A1;
+  --signal-cyan-soft: rgba(3, 105, 161, 0.10);
+  --signal-cyan-edge: rgba(3, 105, 161, 0.30);
+
+  --status-pass: #15803D;
+  --status-pass-soft: rgba(21, 128, 61, 0.12);
+  --status-fail: #DC2626;
+  --status-fail-soft: rgba(220, 38, 38, 0.10);
+  --status-warn: #B45309;
+  --status-warn-soft: rgba(180, 83, 9, 0.10);
+
+  --inline-code-bg: #EFECE3;
+  --inline-code-text: #15803D;
+  --inline-code-border: #DDD8CA;
+
+  --dot-grid-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+  --code-text: #E4E6EE;
+  --code-line-num: #636B82;
+}
+
 @layer base {
   body {
     font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    background-image: var(--dot-grid-image);
+    background-size: 24px 24px;
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 
-/* Custom Scrollbar Styling */
+/* Inline code pill styling inside Markdown and prose */
+.prose-verilog code:not(pre code),
+.inline-code-pill {
+  background-color: var(--inline-code-bg);
+  color: var(--inline-code-text);
+  border: 1px solid var(--inline-code-border);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.85em;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Prose / Markdown layout styles */
+.prose-verilog h1,
+.prose-verilog h2,
+.prose-verilog h3 {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-verilog h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose-verilog h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose-verilog h3 {
+  font-size: 1.1rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-verilog p {
+  color: var(--text-secondary);
+  line-height: 1.72;
+  margin-bottom: 0.95rem;
+}
+
+.prose-verilog ul,
+.prose-verilog ol {
+  color: var(--text-secondary);
+  margin: 0.75rem 0 1rem 1.35rem;
+  line-height: 1.65;
+}
+
+.prose-verilog ul {
+  list-style-type: disc;
+}
+
+.prose-verilog ol {
+  list-style-type: decimal;
+}
+
+.prose-verilog li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-verilog strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose-verilog blockquote {
+  border-left: 3px solid var(--accent);
+  background-color: var(--accent-soft);
+  padding: 0.85rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1rem 0;
+  color: var(--text-primary);
+}
+
+.prose-verilog blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-verilog table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-verilog thead {
+  background-color: var(--bg-elevated);
+}
+
+.prose-verilog th {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.prose-verilog td {
+  color: var(--text-secondary);
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.prose-verilog tr:last-child td {
+  border-bottom: none;
+}
+
+/* PrismJS Verilog / SystemVerilog Dark Terminal Tokens */
+.verilog-code-pre .token.comment,
+.verilog-code-pre .token.prolog,
+.verilog-code-pre .token.doctype,
+.verilog-code-pre .token.cdata {
+  color: #6B7280;
+  font-style: italic;
+}
+
+.verilog-code-pre .token.keyword {
+  color: #38BDF8;
+  font-weight: 600;
+}
+
+.verilog-code-pre .token.sv-keyword {
+  color: #A3FF12;
+  font-weight: 600;
+}
+
+.verilog-code-pre .token.function,
+.verilog-code-pre .token.system-task {
+  color: #FBBF24;
+}
+
+.verilog-code-pre .token.number {
+  color: #C084FC;
+}
+
+.verilog-code-pre .token.string {
+  color: #34D399;
+}
+
+.verilog-code-pre .token.operator,
+.verilog-code-pre .token.punctuation {
+  color: #94A3B8;
+}
+
+.verilog-code-pre .token.property,
+.verilog-code-pre .token.macro {
+  color: #F472B6;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--border-strong);
   border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+
+/* Clean Print Mode for Study Notes PDF Export */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+
+  .prose-verilog p,
+  .prose-verilog li,
+  .prose-verilog td {
+    color: #111827 !important;
+  }
+
+  .prose-verilog h1,
+  .prose-verilog h2,
+  .prose-verilog h3,
+  .prose-verilog th,
+  .prose-verilog strong {
+    color: #000000 !important;
+  }
+
+  .verilog-code-card {
+    border: 1px solid #CBD5E1 !important;
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    break-inside: avoid;
+  }
+
+  .verilog-code-pre,
+  .verilog-code-pre * {
+    color: #0F172A !important;
+  }
 }
