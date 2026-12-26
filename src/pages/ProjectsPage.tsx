@@ -4,6 +4,8 @@ import { CheckCircle2, Code2, Cpu, Filter, Search, X } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { projectsData } from '../data/projectsData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 import {
   CATEGORIES,
   DIFFICULTY_LEVELS,
@@ -50,8 +52,30 @@ export const ProjectsPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="RTL & FPGA Hardware Engineering Projects"
+        title="RTL & FPGA Hardware Engineering Projects (Verilog + TB)"
         description="Complete Verilog & SystemVerilog portfolios with RTL modules, self-checking testbenches, port tables, and Vivado XDC constraints."
+        keywords={['Verilog projects', 'FPGA Vivado projects', 'Async FIFO Verilog', 'AXI4 Lite Verilog', 'RISC-V RV32I Verilog', 'UART SPI Verilog']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Projects', path: '/projects' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'RTL & FPGA Hardware Projects',
+            url: `${siteConfig.url}/projects`,
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: projectsData.map((p, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: p.title,
+                url: `${siteConfig.url}/projects/${p.slug}`,
+              })),
+            },
+          },
+        ]}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

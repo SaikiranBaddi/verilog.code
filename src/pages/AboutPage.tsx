@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Bug, Cpu, Instagram, ShieldCheck, Youtube } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema, buildOrganizationSchema } from '../utils/seo';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -10,6 +11,20 @@ export const AboutPage: React.FC = () => {
       <SEOHead
         title="About verilog.code — Free VLSI & RTL Education"
         description="Learn about the @verilog.code mission: high-retention, 100% free semiconductor, Verilog HDL, SystemVerilog, and FPGA learning resources."
+        keywords={['verilog.code mission', 'free VLSI learning', '@verilog.code Instagram', 'hardware engineering education']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About verilog.code',
+            url: `${siteConfig.url}/about`,
+            mainEntity: buildOrganizationSchema(),
+          },
+        ]}
       />
 
       <section className="py-14 bg-surface border-b border-edge">

@@ -1,0 +1,18 @@
+{
+  "name": "verilog.code — Free VLSI, Verilog, SystemVerilog & FPGA Learning",
+  "short_name": "verilog.code",
+  "description": "100% free self-learning platform for VLSI, Verilog HDL, SystemVerilog, RTL Design, Digital Verification (SVA/UVM), Static Timing Analysis, and FPGA Engineering.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0D",
+  "theme_color": "#0A0A0D",
+  "icons": [
+    {
+      "src": "/images/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

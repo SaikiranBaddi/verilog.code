@@ -129,6 +129,7 @@ html[data-theme='light'] {
 
 /* Prose / Markdown layout styles */
 .prose-verilog h1,
+.prose-verilog .prose-article-title,
 .prose-verilog h2,
 .prose-verilog h3 {
   color: var(--text-primary);
@@ -137,11 +138,14 @@ html[data-theme='light'] {
   scroll-margin-top: 5.5rem;
 }
 
-.prose-verilog h1 {
+.prose-verilog h1,
+.prose-verilog .prose-article-title {
   font-size: 1.75rem;
   line-height: 1.25;
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .prose-verilog h2 {

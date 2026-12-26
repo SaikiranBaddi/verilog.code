@@ -4,6 +4,8 @@ import { BookOpen, Compass, Filter, Search, X } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import CourseCard from '../components/common/CourseCard';
 import { coursesData } from '../data/coursesData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 import {
   CATEGORIES,
   DIFFICULTY_LEVELS,
@@ -61,6 +63,28 @@ export const CoursesPage: React.FC = () => {
       <SEOHead
         title="All Engineering Courses — VLSI, Verilog, SV/UVM & FPGA"
         description="Structured curriculum across VLSI, Verilog HDL, SystemVerilog/UVM, Static Timing Analysis, and FPGA design."
+        keywords={['Verilog course', 'VLSI fundamentals course', 'SystemVerilog UVM tutorial', 'FPGA design Vivado', 'Static Timing Analysis course']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Courses', path: '/courses' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Free VLSI & RTL Engineering Courses',
+            url: `${siteConfig.url}/courses`,
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: coursesData.map((c, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: c.title,
+                url: `${siteConfig.url}/courses/${c.slug}`,
+              })),
+            },
+          },
+        ]}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

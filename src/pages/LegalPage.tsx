@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { FileText, Scale, ShieldCheck } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 
 const SECTIONS = [
   { id: 'privacy', label: 'Privacy Policy', icon: ShieldCheck },
@@ -19,6 +20,10 @@ export const LegalPage: React.FC = () => {
       <SEOHead
         title="Privacy Policy, Terms of Use & Disclaimer"
         description="Privacy commitment, open educational usage terms, and technical disclaimer for verilog.code."
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Legal & Privacy', path: '/legal' },
+        ])}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

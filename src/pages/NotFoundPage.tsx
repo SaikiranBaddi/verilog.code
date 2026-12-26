@@ -6,7 +6,11 @@ import SEOHead from '../components/common/SEOHead';
 export const NotFoundPage: React.FC = () => {
   return (
     <>
-      <SEOHead title="404 Page Not Found" />
+      <SEOHead
+        title="404 Page Not Found"
+        description="The requested module, study note, or route was not found on verilog.code."
+        noindex
+      />
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 bg-primary">
         <span className="font-mono text-6xl font-extrabold text-accent mb-2">404</span>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-3">

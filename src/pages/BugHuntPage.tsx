@@ -13,6 +13,8 @@ import SEOHead from '../components/common/SEOHead';
 import CodeBlock from '../components/common/CodeBlock';
 import MarkdownRenderer, { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { bugHuntsData } from '../data/bugHunts';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 import {
   CATEGORIES,
   DIFFICULTY_LEVELS,
@@ -89,6 +91,22 @@ export const BugHuntPage: React.FC = () => {
       <SEOHead
         title="The RTL Bug Hunt — Interactive Verilog & SV Debugging Lab"
         description="Interactive @verilog.code RTL debugging challenges: spot X-optimism, inferred latches, blocking race conditions, width mismatches, and CDC hazards."
+        keywords={['Verilog debugging', 'X-optimism SystemVerilog', 'inferred latch Verilog', 'blocking vs non-blocking bug', 'CDC synchronizer bug']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'RTL Bug Hunt', path: '/bug-hunt' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'LearningResource',
+            name: 'The RTL Bug Hunt',
+            description: 'Interactive Verilog and SystemVerilog debugging scenarios covering synthesis traps, race conditions, and CDC bugs.',
+            url: `${siteConfig.url}/bug-hunt`,
+            learningResourceType: 'Interactive Practice Lab',
+            isAccessibleForFree: true,
+          },
+        ]}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

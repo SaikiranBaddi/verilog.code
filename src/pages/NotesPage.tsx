@@ -4,6 +4,8 @@ import { ArrowRight, Bookmark, Clock, FileText, Filter, Search, X } from 'lucide
 import SEOHead from '../components/common/SEOHead';
 import { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { notesData } from '../data/notesData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 import {
   CATEGORIES,
   getCategoryLabel,
@@ -51,8 +53,30 @@ export const NotesPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="VLSI & Verilog Technical Study Notes"
+        title="VLSI & Verilog Technical Study Notes & Cheat Sheets"
         description="Printable cheat sheets and technical notes covering blocking vs non-blocking, Setup/Hold STA formulas, Async FIFO CDC, CMOS VTC, SVA, and Vivado XDC."
+        keywords={['Verilog cheat sheet', 'Setup Hold STA formula', 'Async FIFO CDC notes', 'CMOS inverter VTC', 'SVA assertions reference']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Study Notes', path: '/notes' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'VLSI & Verilog Study Notes',
+            url: `${siteConfig.url}/notes`,
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: notesData.map((n, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: n.title,
+                url: `${siteConfig.url}/notes/${n.slug}`,
+              })),
+            },
+          },
+        ]}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

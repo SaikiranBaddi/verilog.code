@@ -16,6 +16,8 @@ import {
 import SEOHead from '../components/common/SEOHead';
 import MarkdownRenderer, { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { coursesData } from '../data/coursesData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema, stripMarkdownForSchema } from '../utils/seo';
 import { getCategoryLabel, getDifficultyLabel } from '../data/taxonomy';
 import { projectsData } from '../data/projectsData';
 import { interviewData } from '../data/interviewData';
@@ -97,7 +99,30 @@ export const CourseDetailPage: React.FC = () => {
     <>
       <SEOHead
         title={`${cleanLessonTitle} — ${course.title}`}
-        description={activeEntry.lesson.summary}
+        description={stripMarkdownForSchema(activeEntry.lesson.summary)}
+        keywords={[course.title, cleanLessonTitle, getCategoryLabel(course.category), getDifficultyLabel(course.level), 'Verilog', 'VLSI']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Courses', path: '/courses' },
+            { name: course.title, path: `/courses/${course.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Course',
+            name: course.title,
+            description: stripMarkdownForSchema(course.description),
+            url: `${siteConfig.url}/courses/${course.slug}`,
+            isAccessibleForFree: true,
+            educationalLevel: getDifficultyLabel(course.level),
+            provider: {
+              '@type': 'EducationalOrganization',
+              name: siteConfig.name,
+              url: siteConfig.url,
+            },
+            teaches: course.learningOutcomes,
+          },
+        ]}
       />
 
       {/* Course Header + Live Progress Bar */}

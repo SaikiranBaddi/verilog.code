@@ -22,6 +22,7 @@ import SEOHead from '../components/common/SEOHead';
 import CodeBlock from '../components/common/CodeBlock';
 import { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { siteConfig } from '../config/site';
+import { buildOrganizationSchema, buildWebsiteSchema } from '../utils/seo';
 import { CATEGORIES, ROADMAP_TRACKS, getCategoryLabel, getDifficultyLabel, type CategoryMeta } from '../data/taxonomy';
 import { coursesData } from '../data/coursesData';
 import { bugHuntsData } from '../data/bugHunts';
@@ -81,7 +82,25 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <SEOHead title="Master VLSI, Verilog, SystemVerilog & FPGA Engineering — 100% Free" />
+      <SEOHead
+        title="verilog.code — Free VLSI, Verilog, SystemVerilog & FPGA Learning"
+        description={siteConfig.description}
+        structuredData={[
+          buildOrganizationSchema(),
+          buildWebsiteSchema(),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'verilog.code Core Learning Tracks',
+            itemListElement: CATEGORIES.map((cat, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: cat.label,
+              url: `${siteConfig.url}/courses?category=${cat.slug}`,
+            })),
+          },
+        ]}
+      />
 
       {/* 1. COMPACT HIGH-IMPACT HERO */}
       <section className="relative border-b border-edge bg-primary overflow-hidden">

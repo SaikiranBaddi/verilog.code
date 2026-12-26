@@ -17,6 +17,8 @@ import SEOHead from '../components/common/SEOHead';
 import CodeBlock from '../components/common/CodeBlock';
 import { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { mcqsData, type McqItem } from '../data/mcqsData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 import {
   CATEGORIES,
   DIFFICULTY_LEVELS,
@@ -172,6 +174,22 @@ export const McqPage: React.FC = () => {
       <SEOHead
         title={`Interactive Verilog & VLSI MCQs (${mcqsData.length} Questions)`}
         description="Practice conceptual & output-prediction MCQs across Verilog, SystemVerilog, STA/CDC, Digital Electronics, VLSI, and FPGA with timed Mock Tests."
+        keywords={['Verilog MCQs', 'VLSI objective questions', 'SystemVerilog quiz', 'GATE ECE digital electronics MCQs', 'STA setup hold quiz']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'MCQs', path: '/mcqs' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Quiz',
+            name: `VLSI & Verilog MCQs (${mcqsData.length} Questions)`,
+            description: 'Interactive quiz bank across Digital Electronics, Verilog RTL, SystemVerilog/UVM, CMOS VLSI, STA/CDC, and FPGA design.',
+            url: `${siteConfig.url}/mcqs`,
+            isAccessibleForFree: true,
+            educationalLevel: 'Beginner to Advanced',
+          },
+        ]}
       />
 
       {/* Header + Mode Switcher */}

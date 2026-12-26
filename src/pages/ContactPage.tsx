@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Github, Instagram, Mail, MessageSquare, Send, Youtube } from 'lucide-react';
 import SEOHead from '../components/common/SEOHead';
 import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema } from '../utils/seo';
 
 type ContactTopic = 'Bug Report' | 'Content Request' | 'Collaboration';
 
@@ -46,6 +47,18 @@ export const ContactPage: React.FC = () => {
       <SEOHead
         title="Contact verilog.code"
         description="Send bug reports, Verilog/VLSI topic requests, or educational collaborations to @verilog.code."
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact verilog.code',
+            url: `${siteConfig.url}/contact`,
+          },
+        ]}
       />
 
       <section className="py-12 bg-surface border-b border-edge">

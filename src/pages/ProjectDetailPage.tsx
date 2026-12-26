@@ -5,7 +5,9 @@ import SEOHead from '../components/common/SEOHead';
 import CodeBlock from '../components/common/CodeBlock';
 import MarkdownRenderer, { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { projectsData } from '../data/projectsData';
+import { siteConfig } from '../config/site';
 import { getCategoryLabel, getDifficultyLabel } from '../data/taxonomy';
+import { buildBreadcrumbSchema, stripMarkdownForSchema } from '../utils/seo';
 import { useLearningProgress } from '../hooks/useLearningProgress';
 
 type CodeTab = 'rtl' | 'tb' | 'xdc';
@@ -47,7 +49,30 @@ export const ProjectDetailPage: React.FC = () => {
 
   return (
     <>
-      <SEOHead title={`${project.title} — RTL Project`} description={project.summary} />
+      <SEOHead
+        title={`${project.title} — Verilog RTL Project`}
+        description={stripMarkdownForSchema(project.summary)}
+        ogType="article"
+        keywords={[project.title, project.board, ...project.technologies, 'Verilog project', 'RTL testbench', 'XDC constraints']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Projects', path: '/projects' },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareSourceCode',
+            name: project.title,
+            description: stripMarkdownForSchema(project.summary),
+            url: `${siteConfig.url}/projects/${project.slug}`,
+            programmingLanguage: ['Verilog', 'SystemVerilog'],
+            runtimePlatform: project.board,
+            isAccessibleForFree: true,
+            author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+          },
+        ]}
+      />
 
       <section className="py-10 bg-surface border-b border-edge">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">

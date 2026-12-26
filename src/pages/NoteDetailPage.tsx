@@ -4,8 +4,10 @@ import { ArrowLeft, Bookmark, CheckCircle2, Clock, List, Printer } from 'lucide-
 import SEOHead from '../components/common/SEOHead';
 import MarkdownRenderer, { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { notesData } from '../data/notesData';
+import { siteConfig } from '../config/site';
 import { getCategoryLabel } from '../data/taxonomy';
 import { extractHeadings } from '../utils/markdown';
+import { buildBreadcrumbSchema, stripMarkdownForSchema } from '../utils/seo';
 import { useLearningProgress } from '../hooks/useLearningProgress';
 
 export const NoteDetailPage: React.FC = () => {
@@ -26,7 +28,31 @@ export const NoteDetailPage: React.FC = () => {
 
   return (
     <>
-      <SEOHead title={`${note.title} — Study Note`} description={note.summary} />
+      <SEOHead
+        title={`${note.title} — Study Note`}
+        description={stripMarkdownForSchema(note.summary)}
+        ogType="article"
+        keywords={[note.title, getCategoryLabel(note.category), 'VLSI cheat sheet', 'Verilog study note']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Study Notes', path: '/notes' },
+            { name: note.title, path: `/notes/${note.slug}` },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'TechArticle',
+            headline: note.title,
+            description: stripMarkdownForSchema(note.summary),
+            url: `${siteConfig.url}/notes/${note.slug}`,
+            isAccessibleForFree: true,
+            proficiencyLevel: 'Beginner to Advanced',
+            author: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+            publisher: { '@type': 'Organization', name: siteConfig.name, url: siteConfig.url },
+            about: getCategoryLabel(note.category),
+          },
+        ]}
+      />
 
       <section className="no-print py-8 bg-surface border-b border-edge">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
@@ -111,7 +137,7 @@ export const NoteDetailPage: React.FC = () => {
             {/* Print-only header */}
             <div className="hidden print:block border-b border-gray-300 pb-4 mb-4">
               <div className="text-xs font-mono uppercase">verilog.code Technical Study Sheet</div>
-              <h1 className="text-2xl font-bold mt-1">{note.title}</h1>
+              <p className="text-2xl font-bold mt-1">{note.title}</p>
             </div>
 
             <div className="p-5 rounded-xl bg-accent-soft border border-accent-edge space-y-2">

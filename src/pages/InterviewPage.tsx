@@ -15,6 +15,8 @@ import SEOHead from '../components/common/SEOHead';
 import CodeBlock from '../components/common/CodeBlock';
 import MarkdownRenderer, { InlineMarkdown } from '../components/common/MarkdownRenderer';
 import { interviewData, type RoleFocus } from '../data/interviewData';
+import { siteConfig } from '../config/site';
+import { buildBreadcrumbSchema, stripMarkdownForSchema } from '../utils/seo';
 import {
   CATEGORIES,
   DIFFICULTY_LEVELS,
@@ -96,6 +98,27 @@ export const InterviewPage: React.FC = () => {
       <SEOHead
         title={`Semiconductor Interview Prep (${interviewData.length} Deep Q&As)`}
         description="Crack hardware & DV interviews with deep explanations on Setup/Hold timing, CDC synchronizers, Async FIFOs, SVA, UVM, wire vs reg, and RISC-V pipelines."
+        keywords={['VLSI interview questions', 'Verilog RTL interview Q&A', 'Design Verification SystemVerilog UVM interview', 'Setup Hold STA interview questions', 'CDC FIFO interview']}
+        structuredData={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Interview Prep', path: '/interview' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            name: 'VLSI, RTL Design & Verification Interview Questions',
+            url: `${siteConfig.url}/interview`,
+            mainEntity: interviewData.slice(0, 12).map((item) => ({
+              '@type': 'Question',
+              name: stripMarkdownForSchema(item.question),
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${stripMarkdownForSchema(item.shortAnswer)} ${stripMarkdownForSchema(item.detailedExplanation)}`.slice(0, 500),
+              },
+            })),
+          },
+        ]}
       />
 
       <section className="py-10 bg-surface border-b border-edge">

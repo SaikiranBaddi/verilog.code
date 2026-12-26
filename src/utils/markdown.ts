@@ -100,7 +100,12 @@ parserInstance.use({
       const innerHtml = this.parser.parseInline(token.tokens);
       const plainText = token.text.replace(/`/g, '');
       const id = slugifyHeading(plainText);
-      return `<h${token.depth} id="${id}">${innerHtml}</h${token.depth}>\n`;
+      // Reserve <h1> for the page's primary hero heading so there is strictly one <h1> per document.
+      if (token.depth === 1) {
+        return `<h2 class="prose-article-title" id="${id}">${innerHtml}</h2>\n`;
+      }
+      const tagLevel = Math.min(6, token.depth);
+      return `<h${tagLevel} id="${id}">${innerHtml}</h${tagLevel}>\n`;
     },
   },
 });
